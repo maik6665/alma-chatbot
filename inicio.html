@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - Apoyo Emocional | Universidad Salesiana de Bolivia</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Reset y estilos básicos */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f2f6fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    header img {
+      height: 65px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #005792;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #007bff;
+    }
+    /* Sección Hero personalizada para Inicio */
+    .hero {
+      position: relative;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      filter: brightness(65%);
+    }
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      padding: 0 20px;
+    }
+    .hero-text h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .hero-text p {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+    .hero-text button {
+      padding: 12px 30px;
+      font-size: 18px;
+      background-color: #005792;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .hero-text button:hover {
+      background-color: #003f6b;
+    }
+    /* Sección de contenido principal */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+    }
+    .info-section {
+      margin: 40px 0;
+    }
+    .info-section h2 {
+      font-size: 32px;
+      color: #005792;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .info-section p {
+      font-size: 18px;
+      text-align: justify;
+    }
+    /* Estilos para secciones con tarjetas o elementos destacados */
+    .card-group {
+      margin-top: 20px;
+    }
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card-body h5 {
+      color: #005792;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabecera consistente con el index -->
+  <header>
+      <img src="logo100.png" alt="Universidad Salesiana de Bolivia">
+      <nav>
+          <ul>
+              <li><a href="inicio.html">Inicio</a></li>
+              <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+              <li><a href="autocuidado.html">autocuidado</a></li>
+              <li><a href="recursos.html">Recursos</a></li>
+              <li><a href="testimonios.html">Testimonios</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+      </nav>
+  </header>
+
+  <!-- Sección Hero -->
+  <section class="hero">
+      <!-- Puedes cambiar "inicio-hero.avif" por la imagen que desees -->
+      <img src="inicio.webp" alt="Bienvenido a Apoyo Emocional">
+      <div class="hero-text">
+          <h1>Bienvenido a Apoyo Emocional</h1>
+          <p>Tu espacio seguro para encontrar apoyo, información y bienestar</p>
+          <button onclick="location.href='chatbot.html'">Inicia tu sesión de apoyo</button>
+      </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <div class="container">
+      <!-- Sección de Introducción -->
+      <section class="info-section">
+          <h2>Acerca de Nuestra Plataforma</h2>
+          <p>
+            En <strong>Apoyo Emocional</strong> entendemos la importancia del bienestar psicológico. Nuestra plataforma ha sido
+            diseñada para ofrecerte un espacio seguro donde puedas expresar tus inquietudes, recibir orientación y encontrar recursos
+            valiosos para el manejo de emociones.
+          </p>
+      </section>
+
+      <!-- Sección de Beneficios o Valores -->
+      <section class="info-section">
+          <h2>¿Por Qué Elegirnos?</h2>
+          <div class="row card-group">
+              <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                      <div class="card-body">
+                          <h5 class="card-title">Atención Personalizada</h5>
+                          <p class="card-text">Nuestros expertos y chatbots especializados te brindan apoyo y orientación a tu medida.</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                      <div class="card-body">
+                          <h5 class="card-title">Confidencialidad</h5>
+                          <p class="card-text">Tu privacidad es nuestra prioridad. Todos los datos y conversaciones son tratados de forma segura.</p>
+                      </div>
+                  </div>
+              </div>
+              <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                      <div class="card-body">
+                          <h5 class="card-title">Accesibilidad 24/7</h5>
+                          <p class="card-text">Accede a nuestros recursos y chat en cualquier momento que necesites apoyo.</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- Sección de Misión y Visión -->
+      <section class="info-section">
+          <h2>Nuestra Misión & Visión</h2>
+          <p>
+            Buscamos ser un pilar en el acompañamiento emocional de la comunidad universitaria y más allá, fomentando la salud mental
+            y ofreciendo herramientas prácticas para la gestión de las emociones. Nos comprometemos a brindar un servicio de calidad
+            con empatía y profesionalismo.
+          </p>
+      </section>
+  </div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Ing. Carlos Saavedra">
+    <meta name="description" content="Carreras - Universidad Salesiana de Bolivia">
+    <title>Carreras - Universidad Salesiana de Bolivia</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet" type="text/css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.8;
+        }
+
+        .carreras-header {
+            background-image: url('carrer.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .carreras-header h1 {
+            font-size: 60px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .content-section {
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+        }
+
+        .content-section h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0056b3;
+        }
+
+        .content-section p {
+            text-align: justify;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Estilos de pestañas */
+        .nav-tabs {
+            justify-content: center;
+        }
+
+        .nav-tabs .nav-link {
+            font-size: 18px;
+            padding: 10px 20px;
+            color: #0056b3;
+            border-radius: 0;
+        }
+
+        .nav-tabs .nav-link.active {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .tab-content {
+            padding: 40px 20px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+        }
+
+        .tab-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .tab-content p {
+            font-size: 16px;
+            color: #666;
+            text-align: justify;
+        }
+
+        .tab-content ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="carreras-header">
+        <h1>Nuestras Carreras</h1>
+    </header>
+
+    <!-- Sección de contenido -->
+    <section class="content-section">
+        <h2>Oferta Académica</h2>
+        <p>
+            La Universidad Salesiana de Bolivia ofrece una variedad de programas académicos diseñados para formar profesionales altamente calificados. Nuestro enfoque está centrado en brindar una educación integral, con énfasis en la calidad académica y el desarrollo de valores éticos, sociales y culturales. Las siguientes áreas académicas abarcan una amplia gama de conocimientos que responden a las necesidades actuales del mercado laboral.
+        </p>
+    </section>
+
+    <!-- Pestañas para áreas académicas -->
+    <div class="container">
+        <ul class="nav nav-tabs" id="carreraTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="ingenieria-tab" data-bs-toggle="tab" href="#ingenieria" role="tab" aria-controls="ingenieria" aria-selected="true">Ingeniería</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="ciencias-sociales-tab" data-bs-toggle="tab" href="#ciencias-sociales" role="tab" aria-controls="ciencias-sociales" aria-selected="false">Ciencias Sociales</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="salud-tab" data-bs-toggle="tab" href="#salud" role="tab" aria-controls="salud" aria-selected="false">Ciencias de la Salud</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="humanidades-tab" data-bs-toggle="tab" href="#humanidades" role="tab" aria-controls="humanidades" aria-selected="false">Humanidades</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Pestaña Ingeniería -->
+            <div class="tab-pane fade show active" id="ingenieria" role="tabpanel" aria-labelledby="ingenieria-tab">
+                <h3>Facultad de Ingeniería</h3>
+                <p>
+                    La Facultad de Ingeniería ofrece programas innovadores que preparan a los estudiantes para enfrentar los desafíos tecnológicos del mundo moderno. Con un enfoque práctico y multidisciplinario, nuestras carreras incluyen:
+                </p>
+                <ul>
+                    <li>Ingeniería de Sistemas</li>
+                    <li>Ingeniería Electrónica</li>
+                    <li>Ingeniería Industrial</li>
+                    <li>Ingeniería Civil</li>
+                </ul>
+                <p>
+                    Los estudiantes tienen acceso a laboratorios de última generación, prácticas profesionales en empresas destacadas y la oportunidad de participar en proyectos de investigación tecnológica que impactan en la industria y la sociedad.
+                </p>
+            </div>
+
+            <!-- Pestaña Ciencias Sociales -->
+            <div class="tab-pane fade" id="ciencias-sociales" role="tabpanel" aria-labelledby="ciencias-sociales-tab">
+                <h3>Facultad de Ciencias Sociales</h3>
+                <p>
+                    Las carreras en Ciencias Sociales están diseñadas para formar profesionales que entiendan y contribuyan al desarrollo social, cultural y económico de la sociedad. Nuestros programas incluyen:
+                </p>
+                <ul>
+                    <li>Trabajo Social</li>
+                    <li>Psicología</li>
+                    <li>Comunicación Social</li>
+                    <li>Sociología</li>
+                </ul>
+                <p>
+                    La Universidad Salesiana de Bolivia brinda un enfoque multidisciplinario y humanista en todas sus carreras, promoviendo la reflexión crítica y el compromiso con el desarrollo social.
+                </p>
+            </div>
+
+            <!-- Pestaña Ciencias de la Salud -->
+            <div class="tab-pane fade" id="salud" role="tabpanel" aria-labelledby="salud-tab">
+                <h3>Facultad de Ciencias de la Salud</h3>
+                <p>
+                    La Facultad de Ciencias de la Salud está dedicada a la formación de profesionales en el ámbito sanitario, con énfasis en la investigación y el servicio comunitario. Ofrecemos programas como:
+                </p>
+                <ul>
+                    <li>Medicina</li>
+                    <li>Enfermería</li>
+                    <li>Fisioterapia</li>
+                    <li>Odontología</li>
+                </ul>
+                <p>
+                    Nuestros estudiantes reciben una educación rigurosa, con formación práctica en clínicas y hospitales, y acceso a tecnologías de vanguardia para su desarrollo académico y profesional.
+                </p>
+            </div>
+
+            <!-- Pestaña Humanidades -->
+            <div class="tab-pane fade" id="humanidades" role="tabpanel" aria-labelledby="humanidades-tab">
+                <h3>Facultad de Humanidades</h3>
+                <p>
+                    Las carreras en Humanidades están orientadas al estudio profundo del ser humano, su cultura, y su pensamiento. Nuestros programas incluyen:
+                </p>
+                <ul>
+                    <li>Filosofía</li>
+                    <li>Teología</li>
+                    <li>Historia</li>
+                    <li>Literatura</li>
+                </ul>
+                <p>
+                    Los estudiantes tienen la oportunidad de participar en proyectos de investigación, publicaciones académicas, y eventos culturales que enriquecen su formación académica y personal.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Universidad Salesiana de Bolivia - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

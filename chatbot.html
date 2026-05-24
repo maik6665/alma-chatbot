@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alma — Chat de Apoyo Emocional</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .chat-wrapper {
+            width: 100%;
+            max-width: 720px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(15, 25, 35, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+            margin: auto;
+        }
+
+        /* ── Header ── */
+        .chat-header {
+            background: linear-gradient(135deg, rgba(0,87,146,0.9), rgba(0,60,110,0.95));
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, #5bc8f5, #007bff);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+
+        .header-info h2 { color: #fff; font-size: 16px; font-weight: 600; }
+
+        .status {
+            display: flex; align-items: center; gap: 5px;
+            font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px;
+            background: #28a745; border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+        .header-right { display: flex; align-items: center; gap: 8px; }
+
+        .user-badge {
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.8);
+            padding: 4px 10px; border-radius: 20px; font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-header {
+            padding: 4px 10px; border-radius: 20px;
+            font-size: 11px; cursor: pointer; text-decoration: none;
+            border: 1px solid; transition: all 0.2s;
+        }
+
+        .btn-logout { background: rgba(220,53,69,0.2); color: #ff8a95; border-color: rgba(220,53,69,0.3); }
+        .btn-logout:hover { background: rgba(220,53,69,0.4); color: #fff; }
+        .btn-historial { background: rgba(91,200,245,0.15); color: #5bc8f5; border-color: rgba(91,200,245,0.3); }
+        .btn-historial:hover { background: rgba(91,200,245,0.3); color: #fff; }
+
+        /* ── Indicador emocional ── */
+        .emotion-bar {
+            background: rgba(0,0,0,0.25);
+            padding: 7px 20px;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            flex-shrink: 0;
+            min-height: 36px;
+        }
+
+        .emotion-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+        .emotion-badge {
+            padding: 3px 12px; border-radius: 20px; font-size: 12px;
+            font-weight: 600; transition: all 0.4s;
+        }
+
+        .emotion-Alegría    { background: rgba(255,193,7,0.2);   color: #ffc107; border: 1px solid rgba(255,193,7,0.4); }
+        .emotion-Tristeza   { background: rgba(33,150,243,0.2);  color: #64b5f6; border: 1px solid rgba(33,150,243,0.4); }
+        .emotion-Ansiedad   { background: rgba(255,152,0,0.2);   color: #ffb74d; border: 1px solid rgba(255,152,0,0.4); }
+        .emotion-Enojo      { background: rgba(244,67,54,0.2);   color: #ef9a9a; border: 1px solid rgba(244,67,54,0.4); }
+        .emotion-Miedo      { background: rgba(156,39,176,0.2);  color: #ce93d8; border: 1px solid rgba(156,39,176,0.4); }
+        .emotion-Soledad    { background: rgba(96,125,139,0.2);  color: #90a4ae; border: 1px solid rgba(96,125,139,0.4); }
+        .emotion-Esperanza  { background: rgba(76,175,80,0.2);   color: #a5d6a7; border: 1px solid rgba(76,175,80,0.4); }
+        .emotion-Neutro     { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+
+        .intensidad-badge {
+            font-size: 10px; color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px; border-radius: 10px;
+        }
+
+        /* ── Chat box ── */
+        .chat-box {
+            flex: 1; overflow-y: auto;
+            padding: 18px; display: flex;
+            flex-direction: column; gap: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.1) transparent;
+        }
+
+        .chat-box::-webkit-scrollbar { width: 4px; }
+        .chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+        .message {
+            max-width: 80%; padding: 11px 15px;
+            border-radius: 18px; line-height: 1.55;
+            font-size: 14px; word-wrap: break-word;
+            animation: fadeIn 0.3s ease; white-space: pre-wrap;
+        }
+
+        @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+        .message.bot {
+            background: rgba(255,255,255,0.07);
+            color: #e8f0fe;
+            border: 1px solid rgba(255,255,255,0.08);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #005792, #007bff);
+            color: #fff; align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.riesgo {
+            background: rgba(220,53,69,0.15);
+            border: 1px solid rgba(220,53,69,0.5) !important;
+            color: #ffcdd2;
+        }
+
+        .message.crisis2 {
+            background: rgba(255,152,0,0.1);
+            border: 1px solid rgba(255,152,0,0.4) !important;
+            color: #ffe0b2;
+        }
+
+        .message.sistema {
+            background: rgba(91,200,245,0.08);
+            border: 1px solid rgba(91,200,245,0.2);
+            color: #90caf9; font-size: 13px; font-style: italic;
+            align-self: center; text-align: center;
+            max-width: 90%; border-radius: 12px;
+        }
+
+        /* Typing */
+        .typing {
+            display: none; align-self: flex-start;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px 18px; border-radius: 18px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing span {
+            display: inline-block; width: 7px; height: 7px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%; margin: 0 2px;
+            animation: bounce 1.2s infinite;
+        }
+
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+        /* ── Input ── */
+        .input-area {
+            padding: 12px 18px;
+            background: rgba(0,0,0,0.25);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex; gap: 10px; align-items: flex-end;
+            flex-shrink: 0;
+        }
+
+        textarea {
+            flex: 1; background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 14px; color: #fff; font-size: 14px;
+            padding: 10px 14px; outline: none; resize: none;
+            max-height: 100px; min-height: 42px;
+            font-family: inherit; transition: border-color 0.3s; line-height: 1.4;
+        }
+
+        textarea::placeholder { color: rgba(255,255,255,0.3); }
+        textarea:focus { border-color: #5bc8f5; }
+
+        .btn-send {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #005792, #007bff);
+            border: none; border-radius: 50%; color: white;
+            font-size: 17px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; flex-shrink: 0;
+        }
+
+        .btn-send:hover { transform: scale(1.08); }
+        .btn-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ── Footer tools ── */
+        .footer-tools {
+            padding: 6px 18px 10px;
+            display: flex; justify-content: center; gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .footer-tools a, .footer-tools button {
+            color: rgba(255,255,255,0.35); font-size: 11px;
+            text-decoration: none; background: none; border: none;
+            cursor: pointer; transition: color 0.2s; font-family: inherit;
+        }
+
+        .footer-tools a:hover, .footer-tools button:hover { color: rgba(255,255,255,0.8); }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7); z-index: 1000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: #0d1b2a; border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px; padding: 30px; width: 90%; max-width: 520px;
+            max-height: 80vh; overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal h3 { color: #5bc8f5; font-size: 18px; margin-bottom: 16px; }
+
+        .modal-close {
+            float: right; background: rgba(255,255,255,0.1);
+            border: none; color: #fff; width: 28px; height: 28px;
+            border-radius: 50%; cursor: pointer; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .resumen-text {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(91,200,245,0.2);
+            border-radius: 12px; padding: 16px;
+            color: #e8f0fe; font-size: 13px; line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .chart-container { position: relative; height: 200px; margin-top: 16px; }
+
+        .emocion-lista {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+        }
+
+        .emocion-chip {
+            padding: 4px 12px; border-radius: 20px; font-size: 12px;
+            font-weight: 600;
+        }
+
+        .welcome-card {
+            background: rgba(0,87,146,0.12);
+            border: 1px solid rgba(91,200,245,0.15);
+            border-radius: 14px; padding: 14px 16px;
+            color: rgba(255,255,255,0.7); font-size: 13px;
+            line-height: 1.6; align-self: center; text-align: center;
+            max-width: 88%;
+        }
+
+        .welcome-card strong { color: #5bc8f5; font-size: 15px; }
+
+        /* Crisis protocolo */
+        .crisis-card {
+            background: rgba(198,40,40,0.12);
+            border: 1px solid rgba(198,40,40,0.4);
+            border-radius: 14px; padding: 14px 16px;
+            color: #ffcdd2; font-size: 13px; line-height: 1.7;
+            align-self: center; max-width: 92%; text-align: center;
+        }
+
+        .btn-psicologos-footer {
+            color: #a5d6a7 !important;
+        }
+
+        .psi-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .psi-card:hover { border-color: rgba(91,200,245,0.35); }
+
+        .psi-nombre {
+            color: #e8f0fe;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .psi-especialidad {
+            color: #5bc8f5;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .psi-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .psi-tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .psi-tag.wsp {
+            background: rgba(37,211,102,0.12);
+            color: #69db7c;
+            border-color: rgba(37,211,102,0.3);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .psi-tag.wsp:hover { background: rgba(37,211,102,0.25); }
+
+        .psi-tag.tel {
+            background: rgba(91,200,245,0.1);
+            color: #5bc8f5;
+            border-color: rgba(91,200,245,0.25);
+        }
+
+        /* Card de psicólogo en el chat */
+        .chat-psi-card {
+            background: rgba(76,175,80,0.08);
+            border: 1px solid rgba(76,175,80,0.25);
+            border-radius: 14px;
+            padding: 14px 16px;
+            align-self: flex-start;
+            max-width: 92%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-psi-card .psi-titulo {
+            color: #a5d6a7;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .crisis-card .crisis-title { font-size: 15px; font-weight: 700; color: #ff8a80; margin-bottom: 8px; }
+        .crisis-card .crisis-line { font-size: 20px; font-weight: 700; color: #ff5252; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+<div class="chat-wrapper">
+
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="header-left">
+            <div class="avatar">🌿</div>
+            <div class="header-info">
+                <h2>Alma</h2>
+                <div class="status">
+                    <div class="status-dot"></div>
+                    Apoyo Emocional · USB Bolivia
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="user-badge" id="userBadge">👤 ...</span>
+            <button class="btn-header btn-historial" onclick="verHistorialEmocional()">📊 Mi historial</button>
+            <a href="/logout" class="btn-header btn-logout">Salir</a>
+        </div>
+    </div>
+
+    <!-- Barra emocional -->
+    <div class="emotion-bar">
+        <span class="emotion-label">Emoción detectada:</span>
+        <span class="emotion-badge emotion-Neutro" id="emotionBadge">— Sin datos</span>
+        <span class="intensidad-badge" id="intensidadBadge">—</span>
+    </div>
+
+    <!-- Chat Box -->
+    <div class="chat-box" id="chatBox">
+        <div class="welcome-card">
+            <strong>Hola, bienvenido/a 🌿</strong><br>
+            Soy Alma, tu asistente de apoyo emocional boliviana.<br>
+            Este es un espacio seguro, sin juicios y disponible 24/7.<br>
+            <em>¿Cómo te sientes hoy?</em>
+        </div>
+    </div>
+
+    <!-- Typing -->
+    <div class="typing" id="typing">
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+        <textarea id="userInput" placeholder="Escribe tu mensaje..." rows="1"
+            onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="btn-send" id="btnSend" onclick="sendMessage()">➤</button>
+    </div>
+
+    <div class="footer-tools">
+        <a href="/descargar-historial">📄 Historial</a>
+        <button onclick="generarResumen()">📊 Resumen sesión</button>
+        <a href="/recursos.html">📚 Recursos</a>
+        <a href="/autocuidado.html">💙 Autocuidado</a>
+        <button onclick="verPsicologos()" class="btn-psicologos-footer">🧠 Hablar con alguien</button>
+    </div>
+</div>
+
+<!-- Modal psicólogos -->
+<div class="modal-overlay" id="modalPsicologos" onclick="cerrarModalPsi(event)">
+    <div class="modal" id="modalPsiContent">
+        <button class="modal-close" onclick="document.getElementById('modalPsicologos').classList.remove('active')">✕</button>
+        <h3>🧠 Psicólogos en La Paz</h3>
+        <p style="color:rgba(255,255,255,0.45);font-size:12px;margin-bottom:16px">Profesionales disponibles para atenderte presencialmente o por WhatsApp</p>
+        <div id="listaPsicologos"></div>
+    </div>
+</div>
+
+<!-- Modal resumen / historial -->
+<div class="modal-overlay" id="modalOverlay" onclick="cerrarModal(event)">
+    <div class="modal" id="modal">
+        <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('active')">✕</button>
+        <h3 id="modalTitulo">📊 Resumen de sesión</h3>
+        <div id="modalContenido"></div>
+    </div>
+</div>
+
+<script>
+    let historial = [];
+    let emocionesEnSesion = [];
+    let nombreUsuario = "";
+    let estaLogueado = false;
+
+    const EMOCION_EMOJIS = {
+        "Alegría": "😊", "Tristeza": "😢", "Ansiedad": "😰",
+        "Enojo": "😠", "Miedo": "😨", "Soledad": "😶",
+        "Esperanza": "🌱", "Neutro": "😐"
+    };
+
+    async function cargarSesion() {
+        try {
+            const res = await fetch("/sesion-info");
+            const data = await res.json();
+            nombreUsuario = data.nombre || "Visitante";
+            estaLogueado = data.logueado;
+            const badge = document.getElementById("userBadge");
+            badge.textContent = "👤 " + (estaLogueado ? nombreUsuario.split(" ")[0] : "Invitado");
+            const saludo = estaLogueado
+                ? `¡Hola, ${nombreUsuario.split(" ")[0]}! 😊 ¿En qué puedo acompañarte hoy?`
+                : "¡Hola! 😊 ¿En qué puedo acompañarte hoy?";
+            addMessage(saludo, "bot");
+        } catch(e) {
+            document.getElementById("userBadge").textContent = "👤 Invitado";
+        }
+    }
+
+    function addMessage(text, type) {
+        const chatBox = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.classList.add("message", type);
+        div.textContent = text;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return div;
+    }
+
+    function updateEmotionBar(emocion, intensidad) {
+        const badge = document.getElementById("emotionBadge");
+        const intBadge = document.getElementById("intensidadBadge");
+        badge.className = `emotion-badge emotion-${emocion}`;
+        const emoji = EMOCION_EMOJIS[emocion] || "😐";
+        badge.textContent = `${emoji} ${emocion}`;
+        intBadge.textContent = `Intensidad: ${intensidad}`;
+    }
+
+    function showTyping() {
+        const t = document.getElementById("typing");
+        t.style.display = "flex";
+        document.getElementById("chatBox").scrollTop = 99999;
+    }
+
+    function hideTyping() {
+        document.getElementById("typing").style.display = "none";
+    }
+
+    function autoResize(el) {
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight, 100) + "px";
+    }
+
+    function handleKey(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        // Detectar frases de profesional antes de enviar
+        const quiereProfesional = FRASES_PROFESIONAL.some(f => message.toLowerCase().includes(f));
+
+        addMessage(message, "user");
+        historial.push({ rol: "user", texto: message });
+        input.value = "";
+        input.style.height = "auto";
+
+        const btn = document.getElementById("btnSend");
+        btn.disabled = true;
+        showTyping();
+
+        try {
+            const res = await fetch("/preguntar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ mensaje: message, historial })
+            });
+            const data = await res.json();
+            hideTyping();
+
+            let msgClass = "bot";
+            if (data.riesgo) msgClass = "bot riesgo";
+            else if (data.nivel_crisis === 2) msgClass = "bot crisis2";
+
+            addMessage(data.respuesta, msgClass);
+            historial.push({ rol: "assistant", texto: data.respuesta });
+
+            if (data.emocion) {
+                updateEmotionBar(data.emocion, data.intensidad);
+                emocionesEnSesion.push(data.emocion);
+            }
+
+            if (data.riesgo) {
+                mostrarProtocoloCrisis();
+            }
+
+            // 🧠 Mostrar directorio: por señal del backend O por detección del cliente
+            if (data.mostrar_psicologos || quiereProfesional) {
+                setTimeout(mostrarPsicologosEnChat, 600);
+            }
+
+            if (historial.length > 20) historial = historial.slice(-20);
+
+        } catch(e) {
+            hideTyping();
+            addMessage("Ocurrió un error al conectar. Por favor intenta nuevamente.", "bot");
+        }
+
+        btn.disabled = false;
+        document.getElementById("userInput").focus();
+    }
+
+    function mostrarProtocoloCrisis() {
+        const chatBox = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.classList.add("crisis-card");
+        div.innerHTML = `
+            <div class="crisis-title">🆘 Protocolo de Apoyo en Crisis</div>
+            <p>Parece que estás pasando por un momento muy difícil.</p>
+            <p>Por favor, llama ahora mismo a:</p>
+            <div class="crisis-line">📞 800-10-4100</div>
+            <p style="font-size:12px;opacity:0.8">Línea gratuita de apoyo psicológico · Bolivia · 24 horas</p>
+        `;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function generarResumen() {
+        if (historial.length < 2) {
+            alert("Necesitas tener al menos una conversación para generar un resumen.");
+            return;
+        }
+
+        document.getElementById("modalTitulo").textContent = "📊 Resumen de tu sesión";
+        document.getElementById("modalContenido").innerHTML = '<p style="color:rgba(255,255,255,0.5);text-align:center;padding:20px">Generando resumen...</p>';
+        document.getElementById("modalOverlay").classList.add("active");
+
+        try {
+            const res = await fetch("/resumen-sesion", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ historial, emociones: emocionesEnSesion })
+            });
+            const data = await res.json();
+
+            const conteo = {};
+            emocionesEnSesion.forEach(e => { conteo[e] = (conteo[e] || 0) + 1; });
+            const chips = Object.entries(conteo).map(([em, cnt]) =>
+                `<span class="emocion-chip emotion-${em}" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7)">${EMOCION_EMOJIS[em]} ${em} (${cnt})</span>`
+            ).join("");
+
+            document.getElementById("modalContenido").innerHTML = `
+                <div class="resumen-text">${data.resumen}</div>
+                <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px">Emociones en esta sesión:</p>
+                <div class="emocion-lista">${chips || '<span style="color:rgba(255,255,255,0.3);font-size:12px">Sin datos aún</span>'}</div>
+            `;
+        } catch(e) {
+            document.getElementById("modalContenido").innerHTML = '<p style="color:#ff8a95">Error al generar el resumen.</p>';
+        }
+    }
+
+    async function verHistorialEmocional() {
+        document.getElementById("modalTitulo").textContent = "📈 Mi historial emocional";
+        document.getElementById("modalContenido").innerHTML = '<p style="color:rgba(255,255,255,0.5);text-align:center;padding:20px">Cargando historial...</p>';
+        document.getElementById("modalOverlay").classList.add("active");
+
+        if (!estaLogueado) {
+            document.getElementById("modalContenido").innerHTML = `
+                <p style="color:rgba(255,255,255,0.5);text-align:center;font-size:13px;padding:20px">
+                    El historial emocional está disponible solo para usuarios registrados.<br><br>
+                    <a href="/registro" style="color:#5bc8f5">Regístrate gratis</a> para acceder a esta función.
+                </p>`;
+            return;
+        }
+
+        try {
+            const res = await fetch("/historial-emocional");
+            const data = await res.json();
+
+            if (!data.datos || data.datos.length === 0) {
+                document.getElementById("modalContenido").innerHTML = `
+                    <p style="color:rgba(255,255,255,0.4);text-align:center;font-size:13px;padding:20px">
+                        Aún no tienes historial emocional registrado.<br>Comienza a chatear para generar tu historial.
+                    </p>`;
+                return;
+            }
+
+            const ultimos10 = data.datos.slice(0, 10).reverse();
+            const labels = ultimos10.map(d => d.fecha.substring(5, 16));
+            const emocionColors = {
+                "Alegría":"#ffc107","Tristeza":"#64b5f6","Ansiedad":"#ffb74d",
+                "Enojo":"#ef9a9a","Miedo":"#ce93d8","Soledad":"#90a4ae",
+                "Esperanza":"#a5d6a7","Neutro":"#78909c"
+            };
+            const bgColors = ultimos10.map(d => emocionColors[d.emocion] || "#78909c");
+            const emocionNums = { "Alegría":7,"Esperanza":6,"Neutro":5,"Soledad":4,"Miedo":3,"Ansiedad":3,"Enojo":2,"Tristeza":1 };
+            const valores = ultimos10.map(d => emocionNums[d.emocion] || 5);
+
+            document.getElementById("modalContenido").innerHTML = `
+                <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:12px">Tus últimas ${ultimos10.length} interacciones:</p>
+                <div class="chart-container">
+                    <canvas id="emocionChart"></canvas>
+                </div>
+                <div class="emocion-lista" style="margin-top:14px">
+                    ${ultimos10.map(d => `<span class="emocion-chip" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);font-size:11px">${EMOCION_EMOJIS[d.emocion]} ${d.emocion}</span>`).join("")}
+                </div>
+            `;
+
+            setTimeout(() => {
+                const ctx = document.getElementById("emocionChart").getContext("2d");
+                new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: "Estado emocional",
+                            data: valores,
+                            backgroundColor: bgColors,
+                            borderRadius: 6,
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                ticks: {
+                                    color: "rgba(255,255,255,0.4)", font: { size: 10 },
+                                    callback: v => {
+                                        const m = { 1:"Tristeza",2:"Enojo",3:"Ansiedad/Miedo",4:"Soledad",5:"Neutro",6:"Esperanza",7:"Alegría" };
+                                        return m[v] || "";
+                                    }
+                                },
+                                grid: { color: "rgba(255,255,255,0.05)" }
+                            },
+                            x: { ticks: { color: "rgba(255,255,255,0.3)", font: { size: 9 } }, grid: { display: false } }
+                        }
+                    }
+                });
+            }, 100);
+
+        } catch(e) {
+            document.getElementById("modalContenido").innerHTML = '<p style="color:#ff8a95">Error al cargar el historial.</p>';
+        }
+    }
+
+    function cerrarModal(e) {
+        if (e.target.id === "modalOverlay") {
+            document.getElementById("modalOverlay").classList.remove("active");
+        }
+    }
+
+    // ── Palabras clave que activan el directorio ──
+    const FRASES_PROFESIONAL = [
+        "quiero hablar con alguien", "necesito un psicólogo", "quiero un profesional",
+        "hablar con un profesional", "necesito ayuda profesional", "quiero terapia",
+        "necesito terapia", "quiero un terapeuta", "me cansé", "ya no puedo solo",
+        "quiero ayuda real", "ayuda profesional", "médico", "psiquiatra",
+        "no me alcanza el chat", "necesito más ayuda", "quiero hablar con una persona"
+    ];
+
+    const PSICOLOGOS = [
+        {
+            nombre: "🆘 Familia Segura — Apoyo Gratuito",
+            especialidad: "Contención emocional, crisis, ansiedad · 06:00–24:00 · GRATUITO",
+            telefono: "800-11-3040",
+            whatsapp: "59177797667",
+            zona: "Toda Bolivia"
+        },
+        {
+            nombre: "🆘 Línea Apoyo Psicológico Bolivia",
+            especialidad: "Crisis, depresión, emergencias · 24 horas · GRATUITO",
+            telefono: "800-10-4100",
+            whatsapp: "",
+            zona: "Toda Bolivia"
+        },
+        {
+            nombre: "Consultorio Psicológico — Psicología de Sistemas",
+            especialidad: "Psicoterapia individual, pareja y familia",
+            telefono: "73515343",
+            whatsapp: "59173515343",
+            zona: "Av. Montes Esq. Bozo 660, Piso 2 — La Paz"
+        },
+        {
+            nombre: "Lic. Luis Hugo Jiménez Carrasco",
+            especialidad: "Psicoterapia individual, pareja y familia",
+            telefono: "71567568",
+            whatsapp: "59171567568",
+            zona: "Av. Ecuador 2472, Sopocachi — La Paz"
+        },
+        {
+            nombre: "Consultorio Psicológico Intensamente",
+            especialidad: "Apoyo emocional · Adultos y adolescentes",
+            telefono: "78795461",
+            whatsapp: "59178795461",
+            zona: "Núñez del Prado y Diego de Portugal 624 — El Alto"
+        },
+        {
+            nombre: "Piel Humana — Psic. Camila Laguna",
+            especialidad: "Terapia presencial · Adultos",
+            telefono: "75956080",
+            whatsapp: "59175956080",
+            zona: "Av. 16 de Julio y Tiahuanacu, Ex Hotel Plaza Piso 10 — La Paz"
+        },
+        {
+            nombre: "Armoniza Centro Psicológico",
+            especialidad: "Psicoterapia individual y pareja · Citas online disponibles",
+            telefono: "",
+            whatsapp: "",
+            zona: "La Paz · armoniza.org"
+        }
+    ];
+
+    function renderPsiCard(p) {
+        return `
+        <div class="psi-card">
+            <div class="psi-nombre">${p.nombre}</div>
+            <div class="psi-especialidad">🎓 ${p.especialidad}</div>
+            <div class="psi-info">
+                <span class="psi-tag">📍 ${p.zona}</span>
+                <span class="psi-tag tel">📞 ${p.telefono}</span>
+                <a class="psi-tag wsp" href="https://wa.me/${p.whatsapp}" target="_blank">💬 WhatsApp</a>
+            </div>
+        </div>`;
+    }
+
+    function verPsicologos() {
+        document.getElementById("listaPsicologos").innerHTML = PSICOLOGOS.map(renderPsiCard).join("");
+        document.getElementById("modalPsicologos").classList.add("active");
+    }
+
+    function cerrarModalPsi(e) {
+        if (e.target.id === "modalPsicologos") {
+            document.getElementById("modalPsicologos").classList.remove("active");
+        }
+    }
+
+    function mostrarPsicologosEnChat() {
+        const chatBox = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.classList.add("chat-psi-card");
+        div.innerHTML = `
+            <div class="psi-titulo">🧠 Psicólogos en La Paz disponibles para ti</div>
+            ${PSICOLOGOS.map(renderPsiCard).join("")}
+            <p style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:10px;text-align:center">
+                Puedes contactarlos directamente por WhatsApp o llamada
+            </p>`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Detectar frases de profesional DENTRO del sendMessage original
+    // (eliminamos el patrón de intercepción que causaba bucle infinito)
+
+    cargarSesion();
+</script>
+</body>
+</html>

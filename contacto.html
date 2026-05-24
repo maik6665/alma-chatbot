@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto - Universidad Salesiana</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('sobre agua 2.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 50px;
+      border-radius: 12px;
+      margin-top: 40px;
+      margin-bottom: 60px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    header {
+      background-color: #ffffff;
+      padding: 20px 40px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header img {
+      height: 65px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin-bottom: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #005792;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #007bff;
+    }
+
+    h1 {
+      color: #005792;
+      font-weight: bold;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .mapa {
+      border: none;
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    footer {
+      background-color: #005792;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <img src="logo100.png" alt="Universidad Salesiana de Bolivia">
+  <nav>
+    <ul>
+      <li><a href="inicio.html">Inicio</a></li>
+      <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+      <li><a href="autocuidado.html">autocuidado</a></li>
+      <li><a href="recursos.html">recursos</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container overlay">
+  <h1 class="mb-4">Contáctanos</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <form>
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre completo</label>
+          <input type="text" class="form-control" id="nombre" placeholder="Escribe tu nombre">
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com">
+        </div>
+        <div class="mb-3">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea class="form-control" id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+      </form>
+    </div>
+
+    <div class="col-md-6">
+      <h4>📍 Dirección:</h4>
+      <p>Av. Chacaltaya, Universidad Salesiana de Bolivia</p>
+      <h4>📞 Teléfono:</h4>
+      <p>+591 2 2441991</p>
+      <h4>✉️ Correo:</h4>
+      <p>info@usalesiana.edu.bo</p>
+      <h4>🕐 Horario de atención:</h4>
+      <p>Lunes a Viernes de 8:00 a 18:00</p>
+
+      <iframe class="mapa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.632537306679!2d-68.1289018847761!3d-16.513688929323237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2097e565ffaf%3A0x8e1a33c6c9750e3a!2sUniversidad%20Salesiana%20de%20Bolivia!5e0!3m2!1ses!2sbo!4v1700000000000" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Universidad Salesiana de Bolivia | Proyecto de Apoyo Emocional
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

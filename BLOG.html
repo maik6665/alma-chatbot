@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog oficial de la Universidad Salesiana de Bolivia">
+    <meta name="keywords" content="Universidad Salesiana, Blog, Noticias, Educación">
+    <meta name="author" content="Ing. Carlos Saavedra">
+    <title>Blog - Universidad Salesiana de Bolivia</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #003366;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 1px;
+        }
+        .blog-header {
+            background-image: url('porblog.jpg'); /* Aquí colocas tu imagen de fondo */
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        .blog-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Sombra sobre la imagen de fondo */
+        }
+        .blog-header h2 {
+            position: relative;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            z-index: 1;
+        }
+        .blog-content {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .blog-post {
+            margin-bottom: 50px;
+        }
+        .blog-post h3 {
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 15px;
+        }
+        .blog-post p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .blog-post img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .blog-post .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #003366;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .blog-post .read-more:hover {
+            background-color: #00509e;
+        }
+        footer {
+            background-color: #003366;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+        @media screen and (max-width: 768px) {
+            .blog-header h2 {
+                font-size: 36px;
+            }
+            .blog-post h3 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Universidad Salesiana de Bolivia - Blog</h1>
+</header>
+
+<section class="blog-header">
+    <h2>Nuestras Noticias y Actualizaciones</h2>
+</section>
+
+<div class="blog-content">
+    <article class="blog-post">
+        <h3>Feria Tecnológica 2024: Innovación y Creatividad</h3>
+        <img src="feriatecnologia.jpeg" alt="Feria Tecnológica 2024">
+        <p>La Universidad Salesiana de Bolivia celebró la Feria Tecnológica 2024, un espacio donde estudiantes presentaron proyectos que combinan tecnología e innovación para resolver problemas de la sociedad. Fue un evento lleno de creatividad y conocimientos aplicados.</p>
+        <a href="#" class="read-more">Leer más</a>
+    </article>
+
+    <article class="blog-post">
+        <h3>Nuevo Campus en Cochabamba</h3>
+        <img src="campuscocha.jpg" alt="Nuevo Campus Cochabamba">
+        <p>Nos complace anunciar la apertura de un nuevo campus en Cochabamba, diseñado con instalaciones modernas y equipamiento de última tecnología para ofrecer una educación de calidad a más estudiantes.</p>
+        <a href="#" class="read-more">Leer más</a>
+    </article>
+
+    <article class="blog-post">
+        <h3>Proyectos Destacados de Ingeniería</h3>
+        <img src="proyecto.jpeg" alt="Proyectos Ingeniería">
+        <p>Los estudiantes de la carrera de Ingeniería de Sistemas han desarrollado proyectos innovadores este semestre, aplicando sus conocimientos en programación, ciberseguridad y redes. Estos trabajos han sido reconocidos por su alto impacto en la industria.</p>
+        <a href="#" class="read-more">Leer más</a>
+    </article>
+</div>
+
+<footer>
+    <p>© 2024 Universidad Salesiana de Bolivia. Todos los derechos reservados.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+</body>
+</html>

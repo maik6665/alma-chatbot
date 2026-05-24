@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testimonios - Universidad Salesiana</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-image: url('sobre agua 2.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 50px;
+      border-radius: 12px;
+      margin-top: 40px;
+      margin-bottom: 60px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    header {
+      background-color: #ffffff;
+      padding: 20px 40px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header img {
+      height: 65px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin-bottom: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #005792;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #007bff;
+    }
+
+    h1 {
+      color: #005792;
+      font-weight: bold;
+    }
+
+    .testimonial {
+      display: flex;
+      gap: 20px;
+      background-color: #f7f9fc;
+      border-left: 5px solid #007bff;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      align-items: center;
+    }
+
+    .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #007bff;
+    }
+
+    .testimonial-content {
+      flex: 1;
+    }
+
+    .testimonial-content p {
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+
+    .testimonial-content h5 {
+      font-weight: bold;
+      color: #333;
+    }
+
+    footer {
+      background-color: #005792;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header class="d-flex justify-content-between align-items-center">
+  <img src="logo100.png" alt="Universidad Salesiana de Bolivia">
+  <nav>
+    <ul>
+      <li><a href="inicio.html">Inicio</a></li>
+      <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+      <li><a href="autocuidado.html">Autocuidado</a></li>
+      <li><a href="recursos.html">Recursos</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container overlay">
+  <h1 class="mb-4">Testimonios Reales</h1>
+
+  <div class="testimonial">
+    <img src="sobre 1.jpg" alt="Camila">
+    <div class="testimonial-content">
+      <p>"Gracias a la plataforma de apoyo emocional, aprendí a gestionar mi ansiedad y sentirme más segura conmigo misma. El chatbot es increíblemente empático."</p>
+      <h5>- Camila S., Estudiante de Psicología</h5>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="h1.jpg" alt="Daniel">
+    <div class="testimonial-content">
+      <p>"Estaba pasando por una etapa difícil y no sabía con quién hablar. El servicio de apoyo emocional fue mi refugio. Estoy muy agradecido."</p>
+      <h5>- Daniel M., Estudiante de Sistemas</h5>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="sobre 2.jpg" alt="Mariana">
+    <div class="testimonial-content">
+      <p>"Me sentí escuchado y comprendido. El equipo detrás de este proyecto realmente se preocupa por nosotros. ¡Gracias Universidad Salesiana!"</p>
+      <h5>- Mariana R., Estudiante de Derecho</h5>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="h2.jpg" alt="Jorge">
+    <div class="testimonial-content">
+      <p>"El acceso al chat de apoyo me ayudó a abrirme emocionalmente sin miedo. Me encanta que sea confidencial y siempre disponible."</p>
+      <h5>- Jorge A., Estudiante de Comunicación</h5>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Universidad Salesiana de Bolivia | Proyecto de Apoyo Emocional
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

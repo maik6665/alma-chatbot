@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Ing. Carlos Saavedra">
+    <meta name="description" content="Opiniones - Universidad Salesiana de Bolivia">
+    <title>Opiniones - Universidad Salesiana de Bolivia</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet" type="text/css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #0056b3;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .opiniones-section {
+            padding: 60px 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+
+        .opiniones-section h2 {
+            font-size: 36px;
+            color: #0056b3;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .opiniones-section p {
+            font-size: 18px;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .testimonial {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .testimonial img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .testimonial h4 {
+            font-size: 22px;
+            color: #0056b3;
+            margin-bottom: 10px;
+        }
+
+        .testimonial p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .testimonial-footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #555;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-inner img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <h1>Opiniones de Estudiantes</h1>
+    </header>
+
+    <!-- Sección de contenido con carrusel de imágenes -->
+    <section class="opiniones-section">
+        <h2>Lo que dicen nuestros estudiantes</h2>
+        <p>
+            La Universidad Salesiana de Bolivia se enorgullece de contar con miles de estudiantes satisfechos que forman parte de nuestra comunidad educativa. A lo largo de los años, hemos construido una institución basada en la excelencia académica y en el desarrollo integral de nuestros alumnos, quienes están más que preparados para enfrentar los desafíos del mundo moderno.
+        </p>
+
+        <!-- Carrusel de imágenes -->
+        <div id="opinionesCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="campus.jpg" alt="Campus">
+                    <div class="carousel-caption">
+                        <h3>Un campus innovador y dinámico</h3>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="biblioteca.jpeg" alt="Biblioteca">
+                    <div class="carousel-caption">
+                        <h3>Una biblioteca con los mejores recursos</h3>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="estudiantes.jpg" alt="Estudiantes">
+                    <div class="carousel-caption">
+                        <h3>Estudiantes comprometidos y motivados</h3>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#opinionesCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#opinionesCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección de testimonios -->
+    <section class="opiniones-section">
+        <h2>Testimonios</h2>
+        <div class="testimonial-container">
+            <!-- Testimonio 1 -->
+            <div class="testimonial">
+                <img src="per1.jpg" alt="Estudiante 1">
+                <h4>María Gonzales</h4>
+                <p>"Estudiar en la Universidad Salesiana ha sido una experiencia increíble. La calidad de los profesores y las instalaciones son de primera, y me siento completamente preparada para mi futuro profesional."</p>
+            </div>
+
+            <!-- Testimonio 2 -->
+            <div class="testimonial">
+                <img src="per2.jpg" alt="Estudiante 2">
+                <h4>Carlos Romero</h4>
+                <p>"La universidad no solo se preocupa por tu crecimiento académico, sino también por tu desarrollo personal. Las actividades extracurriculares y los proyectos me han permitido crecer de manera integral."</p>
+            </div>
+
+            <!-- Testimonio 3 -->
+            <div class="testimonial">
+                <img src="per3.jpeg" alt="Estudiante 3">
+                <h4>Andrea Flores</h4>
+                <p>"Lo que más me gusta de la Universidad Salesiana es el enfoque práctico de las clases. Desde el primer semestre, estamos aplicando nuestros conocimientos en proyectos reales, lo que nos da una gran ventaja."</p>
+            </div>
+
+            <!-- Testimonio 4 -->
+            <div class="testimonial">
+                <img src="per4.jpeg" alt="Estudiante 4">
+                <h4>Juan Pérez</h4>
+                <p>"Recomiendo completamente la Universidad Salesiana. La atención y el apoyo que recibimos por parte de los profesores y el personal administrativo es impresionante. Me siento en casa aquí."</p>
+            </div>
+             <!-- Testimonio 5 -->
+            <div class="testimonial">
+                <img src="per5.jpeg" alt="Estudiante 5">
+                <h4>Sofía Rojas</h4>
+                <p>"La Universidad Salesiana ha superado todas mis expectativas. Los programas están diseñados para brindarte todas las herramientas necesarias para tener éxito en el mundo laboral. ¡Estoy muy agradecida!"</p>
+            </div>
+            </div>
+            
+            <div class="testimonial-footer">
+                        <p>Estos son solo algunos de los testimonios de nuestros estudiantes que forman parte de esta comunidad educativa. ¡Únete a nosotros y vive la experiencia Salesiana!</p>
+                    </div>
+                </section>
+            
+                <!-- Footer -->
+                <footer>
+                    <p>© 2024 Universidad Salesiana de Bolivia - Todos los derechos reservados</p>
+                </footer>
+            
+                <!-- Scripts de Bootstrap -->
+                <script src="js/bootstrap.bundle.min.js"></script>
+            </body>
+            </html>
+            

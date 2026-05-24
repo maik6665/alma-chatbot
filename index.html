@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apoyo Emocional - Universidad Salesiana de Bolivia</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f6fa;
+            color: #333;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header img {
+            height: 65px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #005792;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        .hero {
+            position: relative;
+            text-align: center;
+            margin-top: -20px;
+        }
+
+        .hero img {
+            width: 100%;
+            max-height: 750px;
+            object-fit: cover;
+            filter: brightness(65%);
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero-text button {
+            padding: 15px 35px;
+            font-size: 18px;
+            background-color: #005792;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-text button:hover {
+            background-color: #003f6b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo100.png" alt="Universidad Salesiana de Bolivia">
+    <nav>
+        <ul>
+            <li><a href="inicio.html">Inicio</a></li>
+            <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+            <li><a href="autocuidado.html">autocuidado</a></li>
+            <li><a href="recursos.html">Recursos</a></li>
+            <li><a href="testimonios.html">Testimonios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="100.avif" alt="Apoyo emocional">
+    <div class="hero-text">
+        <h1>Tu bienestar emocional es importante</h1>
+        <p>Estamos aquí para escucharte, acompañarte y apoyarte</p>
+        <button onclick="location.href='/chat'">Habla con nuestro Chatbot</button>
+    </div>
+</section>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

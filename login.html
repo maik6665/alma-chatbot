@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión — Alma</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 45px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #5bc8f5;
+        }
+
+        .logo p {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            font-size: 13px;
+            margin-bottom: 7px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.35); }
+
+        input:focus {
+            border-color: #5bc8f5;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #005792, #007bff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 6px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #003f6b, #005792);
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+            margin: 18px 0;
+            position: relative;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 42%;
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        .btn-guest {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: rgba(255,255,255,0.75);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-guest:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 22px;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+        }
+
+        .footer-links a {
+            color: #5bc8f5;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover { text-decoration: underline; }
+
+        .error-msg {
+            background: rgba(220,53,69,0.2);
+            border: 1px solid rgba(220,53,69,0.4);
+            color: #ff8a95;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">
+        <h1>🌿 <span>Alma</span></h1>
+        <p>Apoyo Emocional — Universidad Salesiana de Bolivia</p>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
+    </div>
+
+    <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="contrasena" placeholder="••••••••" onkeydown="if(event.key==='Enter') iniciarSesion()">
+    </div>
+
+    <button class="btn-primary" onclick="iniciarSesion()" id="btnLogin">
+        <span id="btnText">Iniciar Sesión</span>
+        <div class="spinner" id="spinner"></div>
+    </button>
+
+    <div class="divider">o continúa sin cuenta</div>
+
+    <a href="/invitado">
+        <button class="btn-guest">👤 Entrar como invitado</button>
+    </a>
+
+    <div class="footer-links">
+        ¿No tienes cuenta? <a href="/registro">Regístrate gratis</a>
+    </div>
+</div>
+
+<script>
+async function iniciarSesion() {
+    const correo = document.getElementById("correo").value.trim();
+    const contrasena = document.getElementById("contrasena").value.trim();
+    const errorMsg = document.getElementById("errorMsg");
+    const btnText = document.getElementById("btnText");
+    const spinner = document.getElementById("spinner");
+
+    errorMsg.style.display = "none";
+
+    if (!correo || !contrasena) {
+        errorMsg.textContent = "Por favor completa todos los campos.";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    btnText.style.display = "none";
+    spinner.style.display = "block";
+
+    try {
+        const res = await fetch("/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ correo, contrasena })
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+            window.location.href = "/chat";
+        } else {
+            errorMsg.textContent = data.error;
+            errorMsg.style.display = "block";
+        }
+    } catch (e) {
+        errorMsg.textContent = "Error de conexión. Intenta nuevamente.";
+        errorMsg.style.display = "block";
+    }
+
+    btnText.style.display = "block";
+    spinner.style.display = "none";
+}
+</script>
+
+</body>
+</html>
