@@ -11,7 +11,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORIAL_FILE = os.path.join(BASE_DIR, "historial.txt")
 DB_PATH = os.path.join(BASE_DIR, "usuarios.db")
 
-client = Groq(api_key="GROQ_API_KEY")
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 SYSTEM_PROMPT = """Eres un asistente de apoyo emocional llamado 'Alma', 
 diseñado para acompañar a personas bolivianas que atraviesan momentos difíciles.
